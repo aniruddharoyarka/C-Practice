@@ -1,0 +1,28 @@
+#include<stdio.h>
+int main()
+{
+    int arr[6] = {1, 2, 2, 3, 3, 4};
+    int size = sizeof(arr)/sizeof(arr[0]);
+    for (int i = 0; i < size; i++)
+    {
+        for (int j = i + 1; j < size; j++)
+        {
+            if (arr[i] == arr[j])
+            {
+                // Shift elements to remove duplicate
+                for (int k = j; k < size - 1; k++)
+                {
+                    arr[k] = arr[k + 1];
+                }
+                size--;  // Decrease size of array
+//                j--;  // Recheck the current position
+            }
+        }
+    }
+    printf("Array after removing duplicates: ");
+    for (int i = 0; i < size; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+    return 0;
+}
